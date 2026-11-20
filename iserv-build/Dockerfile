@@ -4,14 +4,14 @@
 # See: https://hub.docker.com/_/nextcloud/
 # Source: https://github.com/nextcloud/docker
 ARG VERSION=dummy
-ARG DIGEST=dummy
+ARG DIGEST
 
 # ============================================================
 # Stage: clone
 # Clones upstream repos. Cached by VERSION alone — patch
 # changes do NOT invalidate this layer.
 # ============================================================
-FROM git.iserv.eu:443/iserv/dependency_proxy/containers/node:22-alpine AS clone
+FROM repoflow.iserv.eu/iserv/docker-hub/node:24-alpine AS clone
 ARG VERSION
 
 RUN <<EOF
@@ -19,7 +19,7 @@ RUN <<EOF
   apk upgrade
   apk add bash git make patch
 EOF
-RUN npm config set registry https://npm.iserv.eu/ && npm config set audit false
+RUN npm config set registry https://repoflow.iserv.eu/api/npm/iserv/npmjs/ && npm config set audit false
 
 COPY ./source/clone_and_apply_patches.sh /source/clone_and_apply_patches.sh
 COPY ./source/apply_patches.sh /source/apply_patches.sh
@@ -152,7 +152,7 @@ EOF
 # ============================================================
 # Stage: production
 # ============================================================
-FROM git.iserv.eu:443/iserv/dependency_proxy/containers/nextcloud:${VERSION}-fpm@${DIGEST}
+FROM repoflow.iserv.eu/iserv/docker-hub/nextcloud:${VERSION}-fpm${DIGEST:+@${DIGEST}}
 ARG VERSION
 
 RUN test "$VERSION" != "dummy"

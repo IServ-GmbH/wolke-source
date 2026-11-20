@@ -13,6 +13,7 @@
     "Nextcloud Text" : "\"نصوص نكست كلاود\" Nextcloud Text",
     "Create new text file" : "إنشاء ملف نصّي جديد",
     "Editing session has expired. Please reload the page." : "جلسة التحرير انتهت صلاحيتها. قم رجاءً بإعادة تحميل الصفحة.",
+    "%s (guest)" : "%s (ضيف)",
     "{user} has mentioned you in the text document {node}" : "{user} أشار إليك في المستند النصّي {node}",
     "Readme" : "إقرأني",
     "Text" : "نص",
@@ -161,6 +162,8 @@
     "Left align column" : "محاذاة يسار العمود",
     "Center align column" : "محاذاة وسط العمود",
     "Right align column" : "محاذاة يمين العمود",
+    "Sort ascending" : "ترتيب تصاعدي",
+    "Sort descending" : "ترتيب تنازلي",
     "Add column before" : "أضِف عموداً قبلَ",
     "Add column after" : "أضِف عموداُ بعدَ",
     "Delete this column" : "إحذف هذا العمود",
@@ -214,8 +217,6 @@
     "New text file" : "ملف نصّي جديد",
     "Overwrite the file and save the current changes" : "إستبدِل الملف واحفظ التغييرات الحالية",
     "Discard the current changes and load the latest version" : "تجاهل التغييرات الحالية وارفع آخر نسخة",
-    "Close outline view" : "أغلق العرض التخطيطي outline view",
-    "Outline" : "عرض تخطيطي outline",
     "Insert an attachment" : "أدخل مٌرفقاً",
     "Saving …" : "الحفظ جارٍ …",
     "Translate from {language}" : "ترجِم من {language}",
@@ -228,12 +229,6 @@
     "to" : "إلى",
     "Translate to" : "ترجِم إلى",
     "Translated text result" : "نتيجة ترجمة النص",
-    "Replace" : "إحلال",
-    "Heading" : "العنوان",
-    "Task" : "مهمة",
-    "Image" : "صورة",
-    "Quote" : "عرض الأسعار",
-    "Changed" : "تم تغييره",
-    "Retry" : "أعِدِ المحاولة"
+    "Replace" : "إحلال"
 },"pluralForm" :"nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;"
 }

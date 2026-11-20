@@ -13,6 +13,7 @@
     "Nextcloud Text" : "Κειμενογράφος Nextcloud",
     "Create new text file" : "Δημιουργία νέου αρχείου κειμένου",
     "Editing session has expired. Please reload the page." : "Η περίοδος επεξεργασίας έχει λήξει. Παρακαλώ ανανεώστε τη σελίδα.",
+    "%s (guest)" : "%s (επισκέπτης)",
     "{user} has mentioned you in the text document {node}" : "Ο/Η {user} σας αναφέρει στο κείμενο {node}",
     "Readme" : "Γενικές πληροφορίες",
     "Text" : "Κείμενο",
@@ -171,6 +172,8 @@
     "Left align column" : "Στοίχιση στήλης αριστερά",
     "Center align column" : "Ευθυγράμμιση στήλης στο κέντρο",
     "Right align column" : "Στοίχιση στήλης δεξιά",
+    "Sort ascending" : "Αύξουσα ταξινόμηση",
+    "Sort descending" : "Φθίνουσα ταξινόμηση",
     "Add column before" : "Προσθήκη στήλης πριν",
     "Add column after" : "Προσθήκη στήλης μετά",
     "Delete this column" : "Διαγράψτε αυτή τη στήλη",
@@ -228,8 +231,6 @@
     "New text file" : "Νέο αρχείο κειμένου",
     "Overwrite the file and save the current changes" : "Αντικατάσταση του αρχείου και αποθήκευση των τρεχουσών αλλαγών",
     "Discard the current changes and load the latest version" : "Απόρριψη των τρεχουσών αλλαγών και φόρτωση της τελευταίας έκδοσης",
-    "Close outline view" : "Κλείσιμο προβολής περιγράμματος",
-    "Outline" : "Περίγραμμα",
     "Not connected. Cannot update guest name." : "Δεν είστε συνδεδεμένοι. Δεν είναι δυνατή η ενημέρωση του ονόματος επισκέπτη.",
     "Insert an attachment" : "Εισαγωγή συνημμένου",
     "Saving …" : "Γίνεται αποθήκευση …",
@@ -243,16 +244,6 @@
     "to" : "προς",
     "Translate to" : "Μετάφραση σε",
     "Translated text result" : "Αποτέλεσμα μεταφρασμένου κειμένου",
-    "Replace" : "Αντικατάσταση",
-    "Paragraph" : "Παράγραφος",
-    "Heading" : "Επικεφαλίδα",
-    "Task" : "Εργασία",
-    "Table row" : "Γραμμή πίνακα",
-    "Image" : "Εικόνα",
-    "Quote" : "Παράθεση",
-    "Changed" : "Άλλαξε",
-    "Show" : "Εμφάνιση",
-    "Retry" : "Δοκιμάστε ξανά",
-    "Inline code" : "Ενσωματωμένος κώδικας"
+    "Replace" : "Αντικατάσταση"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

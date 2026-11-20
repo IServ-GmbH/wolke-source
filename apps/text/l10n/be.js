@@ -15,6 +15,7 @@ OC.L10N.register(
     "Nextcloud Text" : "Nextcloud Тэкст",
     "Create new text file" : "Стварыць новы тэкставы файл",
     "Editing session has expired. Please reload the page." : "Сеанс рэдагавання скончыўся. Перазагрузіце старонку.",
+    "%s (guest)" : "%s (госць)",
     "{user} has mentioned you in the text document {node}" : "{user} згадаў(-ла) вас у тэкставым дакуменце {node}",
     "Readme" : "Readme",
     "Text" : "Тэкст",
@@ -30,6 +31,7 @@ OC.L10N.register(
     "Cancel" : "Скасаваць",
     "Reply" : "Адказаць",
     "Previous" : "Папярэдняя",
+    "Next" : "Далей",
     "Reload" : "Перазагрузіць",
     "The file was overwritten. Your current changes cannot be auto-saved. Please choose how to proceed." : "Файл быў перазапісаны. Вашы бягучыя змены нельга захаваць аўтаматычна. Выберыце, як дзейнічаць.",
     "The document could not be loaded. Please check your internet connection." : "Не ўдалося загрузіць дакумент. Праверце злучэнне з інтэрнэтам.",
@@ -165,6 +167,8 @@ OC.L10N.register(
     "Left align column" : "Выраўнаваць слупок па левым краі",
     "Center align column" : "Выраўнаваць слупок па цэнтры",
     "Right align column" : "Выраўнаваць слупок па правым краі",
+    "Sort ascending" : "Сартаваць па ўзрастанні",
+    "Sort descending" : "Сартаваць па ўбыванні",
     "Add column before" : "Дадаць слупок злева",
     "Add column after" : "Дадаць слупок справа",
     "Delete this column" : "Выдаліць гэты слупок",
@@ -215,8 +219,6 @@ OC.L10N.register(
     "New text file" : "Новы тэкставы файл",
     "Overwrite the file and save the current changes" : "Перазапісаць файл і захаваць бягучыя змены",
     "Discard the current changes and load the latest version" : "Адхіліць бягучыя змены і загрузіць апошнюю версію",
-    "Close outline view" : "Закрыць рэжым структуры",
-    "Outline" : "Структура",
     "Not connected. Cannot update guest name." : "Няма злучэння. Немагчыма абнавіць імя госця.",
     "Insert an attachment" : "Уставіць далучэнне",
     "Saving …" : "Захаванне …",
@@ -230,8 +232,6 @@ OC.L10N.register(
     "to" : "на",
     "Translate to" : "Перакласці на",
     "Translated text result" : "Вынік перакладу тэксту",
-    "Replace" : "Замяніць",
-    "Task" : "Заданне",
-    "Retry" : "Паўтарыць спробу"
+    "Replace" : "Замяніць"
 },
 "nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);");

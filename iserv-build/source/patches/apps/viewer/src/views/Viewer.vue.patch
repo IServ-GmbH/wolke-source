@@ -1,5 +1,5 @@
 diff --git apps/viewer/src/views/Viewer.vue apps/viewer/src/views/Viewer.vue
-index db3aa43..37c3f95 100644
+index 8ac47af..37905e8 100644
 --- apps/viewer/src/views/Viewer.vue
 +++ apps/viewer/src/views/Viewer.vue
 @@ -78,7 +78,7 @@
@@ -11,7 +11,7 @@ index db3aa43..37c3f95 100644
  				:close-after-click="true"
  				@click="onDownload">
  				<template #icon>
-@@ -425,6 +425,16 @@ export default defineComponent({
+@@ -426,6 +426,16 @@ export default defineComponent({
  				return false
  			}
  		},
@@ -28,7 +28,7 @@ index db3aa43..37c3f95 100644
  	},
  
  	watch: {
-@@ -1217,6 +1227,12 @@ export default defineComponent({
+@@ -1234,6 +1244,12 @@ export default defineComponent({
  				return
  			}
  

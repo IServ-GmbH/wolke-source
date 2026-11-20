@@ -1150,7 +1150,7 @@ class DockerActions implements IDeployActions {
 			'devices' => $devices,
 			'deviceRequests' => $deviceRequests,
 			'mounts' => $appInfo['external-app']['mounts'] ?? [],
-			'resourceLimits' => $deployConfig['resourceLimits'] ?? []
+			'resourceLimits' => AppAPICommonService::buildResourceLimits($deployConfig)
 		];
 
 		return [
@@ -1309,7 +1309,7 @@ class DockerActions implements IDeployActions {
 		}
 		if (boolval($daemonConfig->getDeployConfig()['harp'] ?? false)) {
 			$guzzleParams['headers'] = [
-				'harp-shared-key' => $guzzleParams['auth'][1],
+				'harp-shared-key' => $guzzleParams['auth'][1] ?? '',
 				'docker-engine-port' => $daemonConfig->getDeployConfig()['harp']['docker_socket_port'],
 			];
 		}

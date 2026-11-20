@@ -40,6 +40,8 @@ OC.L10N.register(
     "Upload" : "Yuklash",
     "Source code" : "Manba kodi",
     "Delete this attachment" : "Ushbu biriktirmani oʻchirib tashlang",
+    "Sort ascending" : "O'sish tartibida saralash",
+    "Sort descending" : "Kamayish tartibida saralash",
     "Done" : "Bajarildi",
     "Lists" : "Ro'yxatlar",
     "Details" : "Details",
@@ -50,8 +52,6 @@ OC.L10N.register(
     "Choose" : "Tanlang",
     "Choose {file}" : " {file}ta tanlash",
     "Saving …" : "Saqlanmoqda...",
-    "to" : "пф",
-    "Table row" : "Jadval qatori",
-    "Retry" : "Qayta urinish"
+    "to" : "пф"
 },
 "nplurals=1; plural=0;");

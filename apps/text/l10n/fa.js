@@ -16,6 +16,7 @@ OC.L10N.register(
     "Text document" : "سند متنی",
     "Create new text file" : "ایجاد فایل متنی جدید",
     "Editing session has expired. Please reload the page." : "نشست ویرایش منقضی شده است. لطفاً صفحه را بارگذاری مجدد کنید.",
+    "%s (guest)" : "%s (مهمان)",
     "{user} has mentioned you in the text document {node}" : "{user} شما را در سند متنی {node} منشن کرده است",
     "This document is read-only." : "این سند فقط قابل خواندن است.",
     "Read-only permission cannot save document changes. Please reload the page." : "مجوز فقط خواندنی نمی‌تواند تغییرات سند را ذخیره کند. لطفاً صفحه را دوباره بارگذاری کنید.",
@@ -248,8 +249,6 @@ OC.L10N.register(
     "New text file" : "فایل متنی جدید",
     "Overwrite the file and save the current changes" : "فایل را بازنویسی کرده و تغییرات فعلی را ذخیره کنید",
     "Discard the current changes and load the latest version" : "تغییرات فعلی را لغو کرده و آخرین نسخه را بارگذاری کنید",
-    "Close outline view" : "بستن نمای طرح کلی",
-    "Outline" : "طرح کلی",
     "Not connected. Cannot update guest name." : "متصل نیست. نمی‌توان نام مهمان را به‌روزرسانی کرد.",
     "Insert an attachment" : "درج یک پیوست",
     "Saving …" : "ذخیره کردن …",
@@ -263,15 +262,6 @@ OC.L10N.register(
     "to" : "به",
     "Translate to" : "ترجمه به",
     "Translated text result" : "نتیجه متن ترجمه شده",
-    "Replace" : "جایگزینی",
-    "Heading" : "عنوان",
-    "Task" : "وظیفه",
-    "Table row" : "ردیف جدول",
-    "Image" : "تصویر",
-    "Quote" : "نقل قول",
-    "Changed" : "تغییر یافته",
-    "No content" : "بدون محتوا",
-    "Retry" : "تلاش مجدد",
-    "Inline code" : "کد درون‌خطی"
+    "Replace" : "جایگزینی"
 },
 "nplurals=2; plural=(n > 1);");

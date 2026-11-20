@@ -15,6 +15,7 @@ OC.L10N.register(
     "Nextcloud Text" : "Testu de Nextcloud",
     "Create new text file" : "Crear un ficheru de testu",
     "Editing session has expired. Please reload the page." : "La sesión d'edición caducó. Volvi cargar la páxina.",
+    "%s (guest)" : "%s (convidáu)",
     "{user} has mentioned you in the text document {node}" : "{user} mentóte nel documentu de testu «{node}»",
     "Readme" : "Lleime",
     "Text" : "Testu",
@@ -148,15 +149,9 @@ OC.L10N.register(
     "Could not copy to the clipboard" : "Nun se pudo copiar nel cartafueyu",
     "text document" : "documentu de testu",
     "New text file" : "Ficheru de testu nuevu",
-    "Close outline view" : "Zarrar la visualización d'esquemes",
-    "Outline" : "Esquema",
     "Insert an attachment" : "Inxertar un axuntu",
     "Saving …" : "Guardando…",
     "to" : "pa",
-    "Replace" : "Trocar",
-    "Heading" : "Testera",
-    "Task" : "Xera",
-    "Image" : "Imaxe",
-    "Retry" : "Retentar"
+    "Replace" : "Trocar"
 },
 "nplurals=2; plural=(n != 1);");

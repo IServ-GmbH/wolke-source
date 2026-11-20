@@ -284,6 +284,11 @@ readonly class AttachmentService {
 			throw new NotPermittedException('No write permissions');
 		}
 		$saveDir = $this->getAttachmentDirectoryForFile($textFile, true);
+		// The filecache stores names in Unicode NFC, while uploads from macOS may use NFD
+		$normalizedFileName = \Normalizer::normalize($newFileName, \Normalizer::FORM_C);
+		if ($normalizedFileName !== false) {
+			$newFileName = $normalizedFileName;
+		}
 		$fileName = self::getUniqueFileName($saveDir, $newFileName);
 		$this->filenameValidator->validateFilename($fileName);
 		$savedFile = $saveDir->newFile($fileName, $newFileResource);
@@ -719,9 +724,18 @@ readonly class AttachmentService {
 					continue;
 				}
 
-				if ($targetNode instanceof File && $targetAttachmentDir instanceof Folder) {
+				if ($targetNode instanceof File
+					&& $sourceAttachmentDir instanceof Folder
+					&& $targetAttachmentDir instanceof Folder) {
+					$fileIdMapping = [];
+					foreach ($sourceAttachmentDir->getDirectoryListing() as $sourceAttachment) {
+						if ($sourceAttachment instanceof File && $targetAttachmentDir->nodeExists($sourceAttachment->getName())) {
+							$fileIdMapping[] = [$sourceAttachment->getId(), $targetAttachmentDir->get($sourceAttachment->getName())->getId()];
+						}
+					}
 					$targetAttachmentDir->move($targetFolder->getPath() . '/' . $targetAttachmentDirName);
 					self::replaceAttachmentFolderId($sourceNode, $targetNode);
+					self::replaceAttachmentFileIds($targetNode, $fileIdMapping);
 				}
 			}
 		}

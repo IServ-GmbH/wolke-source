@@ -13,6 +13,7 @@
     "Nextcloud Text" : "Некстклауд Текст",
     "Create new text file" : "Креирај нови текст фајл",
     "Editing session has expired. Please reload the page." : "Истекла је сесија уређивања. Молимо вас да поново учитате страницу.",
+    "%s (guest)" : "%s (гост)",
     "{user} has mentioned you in the text document {node}" : "{user} вас је поменуо у текст документу {node}",
     "Readme" : "Прочитај ме",
     "Text" : "Текст",
@@ -170,6 +171,8 @@
     "Left align column" : "Лево поравната колона",
     "Center align column" : "Колона поравната по средини",
     "Right align column" : "Десно поравната колона",
+    "Sort ascending" : "Сортирај растуће",
+    "Sort descending" : "Сортирај опадајуће",
     "Add column before" : "Додај колону испред",
     "Add column after" : "Додај колону иза",
     "Delete this column" : "Обриши ову колону",
@@ -223,8 +226,6 @@
     "New text file" : "Нови текстуални фајл",
     "Overwrite the file and save the current changes" : "Препиши фајл и сачувај текуће измене",
     "Discard the current changes and load the latest version" : "Одбаци текуће измене и учитај последњу верзију",
-    "Close outline view" : "Затвори контурни приказ",
-    "Outline" : "Контура",
     "Not connected. Cannot update guest name." : "Нема везе. Не може да се ажурира име госта.",
     "Insert an attachment" : "Уметни прилог",
     "Saving …" : "Чувам…",
@@ -238,14 +239,6 @@
     "to" : "за",
     "Translate to" : "Преведи на",
     "Translated text result" : "Резултат преведеног текста",
-    "Replace" : "Замени",
-    "Paragraph" : "Пасус",
-    "Heading" : "Наслов",
-    "Task" : "Задатак",
-    "Table row" : "Ред табеле",
-    "Image" : "Слика",
-    "Quote" : "Понуда",
-    "Changed" : "Измењено",
-    "Retry" : "Покушај поново"
+    "Replace" : "Замени"
 },"pluralForm" :"nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
 }

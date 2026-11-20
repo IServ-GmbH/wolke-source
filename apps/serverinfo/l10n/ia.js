@@ -1,6 +1,7 @@
 OC.L10N.register(
     "serverinfo",
     {
+    "View" : "Vider",
     "System" : "Systema",
     "Unknown" : "Incognite",
     "Monitoring" : "Controlante",
@@ -30,7 +31,11 @@ OC.L10N.register(
     "Upload max size:" : "Dimension maxime de incarga:",
     "Shares" : "Compartimentos",
     "Users:" : "Usatores:",
+    "OK" : "OK",
+    "Error" : "Error",
+    "None" : "Nulle",
     "All" : "Tote",
+    "to" : "a",
     "Copied!" : "Copiate!",
     "Not supported!" : "Non supportate!",
     "Press ⌘-C to copy." : "Pulsa ⌘-C pro copiar.",
