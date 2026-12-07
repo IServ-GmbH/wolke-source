@@ -11,7 +11,7 @@ ARG DIGEST
 # Clones upstream repos. Cached by VERSION alone — patch
 # changes do NOT invalidate this layer.
 # ============================================================
-FROM repoflow.iserv.eu/iserv/docker-hub/node:24-alpine AS clone
+FROM repoflow.iserv.eu/iserv/docker-hub/node:26-alpine AS clone
 ARG VERSION
 
 RUN <<EOF
