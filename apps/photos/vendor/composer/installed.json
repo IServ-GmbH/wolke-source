@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "hexogen/kdtree",
-            "version": "v0.2.6",
-            "version_normalized": "0.2.6.0",
+            "version": "v0.2.8",
+            "version_normalized": "0.2.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/hexogen/kdtree.git",
-                "reference": "fbcd2b472c1bb3401929b38144ddd66f8fd14c65"
+                "reference": "c2f104d5c486be7b8ac9e5e6b30b3658d8a2488c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hexogen/kdtree/zipball/fbcd2b472c1bb3401929b38144ddd66f8fd14c65",
-                "reference": "fbcd2b472c1bb3401929b38144ddd66f8fd14c65",
+                "url": "https://api.github.com/repos/hexogen/kdtree/zipball/c2f104d5c486be7b8ac9e5e6b30b3658d8a2488c",
+                "reference": "c2f104d5c486be7b8ac9e5e6b30b3658d8a2488c",
                 "shasum": ""
             },
             "require": {
@@ -24,7 +24,7 @@
                 "phpunit/phpunit": "^9.0",
                 "squizlabs/php_codesniffer": "^3.5.0"
             },
-            "time": "2024-09-15T21:06:32+00:00",
+            "time": "2026-11-11T23:36:34+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -60,7 +60,7 @@
             ],
             "support": {
                 "issues": "https://github.com/hexogen/kdtree/issues",
-                "source": "https://github.com/hexogen/kdtree/tree/v0.2.6"
+                "source": "https://github.com/hexogen/kdtree/tree/v0.2.8"
             },
             "install-path": "../hexogen/kdtree"
         },

@@ -20,6 +20,8 @@ use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Authentication\Exceptions\InvalidTokenException;
 use OCP\Authentication\Token\IToken;
+use OCP\Config\IUserConfig;
+use OCP\Config\ValueType;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\Http\Client\IClientService;
 use OCP\ICache;
@@ -40,6 +42,8 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 class Push {
+	public const MAX_PROXY_ERROR_LENGTH = 500;
+
 	protected ICache $cache;
 	protected ?OutputInterface $output = null;
 	protected bool $limitedOutput = true;
@@ -67,6 +71,10 @@ class Push {
 	 */
 	protected array $userStatuses = [];
 	/**
+	 * @psalm-var array<string, bool>
+	 */
+	protected array $userEnabled = [];
+	/**
 	 * @psalm-var array<string, list<array{id: int, uid: string, token: int, deviceidentifier: string, devicepublickey: string, devicepublickeyhash: string, pushtokenhash: string, proxyserver: string, apptype: string}>>
 	 */
 	protected array $userDevices = [];
@@ -79,6 +87,7 @@ class Push {
 		protected IDBConnection $db,
 		protected INotificationManager $notificationManager,
 		protected IConfig $config,
+		protected IUserConfig $userConfig,
 		protected IAppConfig $appConfig,
 		protected IProvider $tokenProvider,
 		protected Manager $keyManager,
@@ -126,6 +135,10 @@ class Push {
 			foreach ($missingDevicesFor as $userId) {
 				$this->userDevices[$userId] = $newUserDevices[$userId] ?? [];
 			}
+			$this->loadEnabledStates(array_filter(
+				$this->loadDevicesForUsers,
+				fn (string $userId): bool => !empty($this->userDevices[$userId]),
+			));
 			$this->loadDevicesForUsers = [];
 		}
 
@@ -170,6 +183,21 @@ class Push {
 
 		$this->deferPayloads = false;
 		$this->sendNotificationsToProxies();
+	}
+
+	/**
+	 * @param string[] $userIds
+	 */
+	protected function loadEnabledStates(array $userIds): void {
+		$missing = array_values(array_diff($userIds, array_keys($this->userEnabled)));
+		if (empty($missing)) {
+			return;
+		}
+
+		$values = $this->userConfig->getValuesByUsers('core', 'enabled', ValueType::BOOL, $missing);
+		foreach ($missing as $userId) {
+			$this->userEnabled[$userId] = ($values[$userId] ?? true) !== false;
+		}
 	}
 
 	/**
@@ -250,13 +278,19 @@ class Push {
 			return;
 		}
 
+		$this->loadEnabledStates([$notification->getUser()]);
+		if (!$this->userEnabled[$notification->getUser()]) {
+			$this->printInfo('<error>User is disabled - no push notifications will be sent</error>');
+			return;
+		}
+
 		if (!$notification->isValidParsed()) {
 			$language = $this->l10nFactory->getUserLanguage($user);
 			$this->printInfo('Language is set to ' . $language);
 
 			try {
 				$this->notificationManager->setPreparingPushNotification(true);
-				$notification = $this->notificationManager->prepare($notification, $language);
+				$notification = $this->notificationManager->prepare(clone $notification, $language);
 			} catch (AlreadyProcessedException|IncompleteParsedNotificationException|\InvalidArgumentException $e) {
 				// FIXME remove \InvalidArgumentException in Nextcloud 39
 				$this->printInfo('Error when preparing notification for push: ' . get_class($e));
@@ -490,7 +524,7 @@ class Push {
 				// Server responded with 5xx
 				$response = $e->getResponse();
 				$body = $response->getBody()->getContents();
-				$error = \is_string($body) ? $body : ('no reason given (' . $response->getStatusCode() . ')');
+				$error = \is_string($body) ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : ('no reason given (' . $response->getStatusCode() . ')');
 
 				$this->log->debug('Could not send notification to push server [{url}]: {error}', [
 					'error' => $error,
@@ -528,7 +562,7 @@ class Push {
 				if ($status === Http::STATUS_TOO_MANY_REQUESTS) {
 					$this->config->setAppValue(Application::APP_ID, 'rate_limit_reached', (string)$this->timeFactory->getTime());
 				}
-				$error = $body && $bodyData === null ? $body : 'no reason given';
+				$error = $body && $bodyData === null ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : 'no reason given';
 				$this->printInfo('<error>Could not send notification to push server [' . $proxyServer . ']</error>', '<error>' . $error . '</error>');
 				$this->log->warning('Could not send notification to push server [{url}]: {error}', [
 					'error' => $error,
@@ -536,7 +570,7 @@ class Push {
 					'app' => 'notifications',
 				]);
 			} else {
-				$error = $body && $bodyData === null ? $body : 'no reason given';
+				$error = $body && $bodyData === null ? mb_strcut($body, 0, self::MAX_PROXY_ERROR_LENGTH) : 'no reason given';
 				$this->printInfo('<comment>Push notification sent but response was not parsable, using an outdated push proxy? [' . $proxyServer . ']</comment>', '<comment>' . $error . '</comment>');
 				$this->log->info('Push notification sent but response was not parsable, using an outdated push proxy? [{url}]: {error}', [
 					'error' => $error,
@@ -629,9 +663,12 @@ class Push {
 		// Max length of encryption is ~240, so we need to make sure the subject is shorter.
 		// Also, subtract two for encapsulating quotes will be added.
 		$maxDataLength = 200 - strlen((string)json_encode($data)) - 2;
-		$data['subject'] = Util::shortenMultibyteString($notification->getParsedSubject(), $maxDataLength);
-		if ($notification->getParsedSubject() !== $data['subject']) {
-			$data['subject'] .= '…';
+
+		if ($maxDataLength > 0) {
+			$data['subject'] = Util::shortenMultibyteString($notification->getParsedSubject(), $maxDataLength);
+			if ($notification->getParsedSubject() !== $data['subject']) {
+				$data['subject'] .= '…';
+			}
 		}
 
 		if ($isTalkNotification) {
@@ -775,12 +812,14 @@ class Push {
 	 * @param int $tokenId
 	 * @return bool
 	 */
-	protected function deletePushToken(int $tokenId): bool {
+	public function deletePushToken(int $tokenId): bool {
 		$query = $this->db->getQueryBuilder();
 		$query->delete('notifications_pushhash')
 			->where($query->expr()->eq('token', $query->createNamedParameter($tokenId, IQueryBuilder::PARAM_INT)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeStatement() !== 0;
+		$this->cache->remove('t' . $tokenId);
+		return $result;
 	}
 
 	/**
@@ -789,11 +828,23 @@ class Push {
 	 */
 	protected function deletePushTokenByDeviceIdentifier(string $proxyServer, string $deviceIdentifier): bool {
 		$query = $this->db->getQueryBuilder();
-		$query->delete('notifications_pushhash')
+		$query->select('token')
+			->from('notifications_pushhash')
 			->where($query->expr()->eq('proxyserver', $query->createNamedParameter($proxyServer)))
 			->andWhere($query->expr()->eq('deviceidentifier', $query->createNamedParameter($deviceIdentifier)));
 
-		return $query->executeStatement() !== 0;
+		$result = $query->executeQuery();
+		$tokenId = (int)$result->fetchOne();
+		$result->closeCursor();
+
+		return $this->deletePushToken($tokenId);
+	}
+
+	public function deleteDevicesForUser(string $uid): void {
+		$query = $this->db->getQueryBuilder();
+		$query->delete('notifications_pushhash')
+			->where($query->expr()->eq('uid', $query->createNamedParameter($uid)));
+		$query->executeStatement();
 	}
 
 	protected function createFakeUserObject(string $userId): IUser {

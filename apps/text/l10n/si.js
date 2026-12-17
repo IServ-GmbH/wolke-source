@@ -11,6 +11,7 @@ OC.L10N.register(
     "Cancel" : "අවලංගු",
     "Reply" : "පිළිතුර",
     "Previous" : "පෙර",
+    "Preview" : "පෙරදසුන",
     "Copy link" : "සබැඳිය පිටපත් කරන්න",
     "Link" : "සබැඳිය",
     "Undo" : "පෙරසේ",

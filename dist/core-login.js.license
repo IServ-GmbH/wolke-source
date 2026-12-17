@@ -189,7 +189,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 0.5.0
 	- license: MIT
 - dompurify
-	- version: 3.4.17
+	- version: 3.4.18
 	- license: (MPL-2.0 OR Apache-2.0)
 - escape-html
 	- version: 1.0.3
@@ -213,7 +213,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 6.1.0
 	- license: MIT
 - jquery
-	- version: 3.7.1
+	- version: 3.8.0
 	- license: MIT
 - moment
 	- version: 2.31.0
@@ -288,7 +288,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 2.7.16
 	- license: MIT
 - webpack
-	- version: 5.112.2
+	- version: 5.113.0
 	- license: MIT
 - base64-js
 	- version: 1.5.1

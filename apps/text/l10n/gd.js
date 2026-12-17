@@ -15,6 +15,7 @@ OC.L10N.register(
     "Delete" : "Delete",
     "Save" : "Sàbhail",
     "Cancel" : "Sguir dheth",
+    "Preview" : "Ro-sheall",
     "Copy link" : "Dèan lethbhreac dhen cheangal",
     "Link" : "Ceangal",
     "Undo" : "Neo-dhèan",

@@ -3,7 +3,7 @@
         'name' => 'nextcloud/photos',
         'pretty_version' => 'dev-stable33',
         'version' => 'dev-stable33',
-        'reference' => '574b39225d7677dba99b98cbfe9a4494deec57f1',
+        'reference' => '99f9db36616b9c21e8a3070860cf0471914dd44d',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'hexogen/kdtree' => array(
-            'pretty_version' => 'v0.2.6',
-            'version' => '0.2.6.0',
-            'reference' => 'fbcd2b472c1bb3401929b38144ddd66f8fd14c65',
+            'pretty_version' => 'v0.2.8',
+            'version' => '0.2.8.0',
+            'reference' => 'c2f104d5c486be7b8ac9e5e6b30b3658d8a2488c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../hexogen/kdtree',
             'aliases' => array(),
@@ -31,7 +31,7 @@
         'nextcloud/photos' => array(
             'pretty_version' => 'dev-stable33',
             'version' => 'dev-stable33',
-            'reference' => '574b39225d7677dba99b98cbfe9a4494deec57f1',
+            'reference' => '99f9db36616b9c21e8a3070860cf0471914dd44d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

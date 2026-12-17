@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'Deprecated' => $vendorDir . '/symfony/polyfill-php84/Resources/stubs/Deprecated.php',
+    'Hexogen\\KDTree\\Exception\\FileException' => $vendorDir . '/hexogen/kdtree/src/Exception/FileException.php',
     'Hexogen\\KDTree\\Exception\\ValidationException' => $vendorDir . '/hexogen/kdtree/src/Exception/ValidationException.php',
     'Hexogen\\KDTree\\FSKDTree' => $vendorDir . '/hexogen/kdtree/src/FSKDTree.php',
     'Hexogen\\KDTree\\FSNode' => $vendorDir . '/hexogen/kdtree/src/FSNode.php',
@@ -20,6 +21,7 @@ return array(
     'Hexogen\\KDTree\\Interfaces\\PointInterface' => $vendorDir . '/hexogen/kdtree/src/Interfaces/PointInterface.php',
     'Hexogen\\KDTree\\Interfaces\\SearchAbstract' => $vendorDir . '/hexogen/kdtree/src/Interfaces/SearchAbstract.php',
     'Hexogen\\KDTree\\Interfaces\\TreePersisterInterface' => $vendorDir . '/hexogen/kdtree/src/Interfaces/TreePersisterInterface.php',
+    'Hexogen\\KDTree\\Internal\\FileReader' => $vendorDir . '/hexogen/kdtree/src/Internal/FileReader.php',
     'Hexogen\\KDTree\\Item' => $vendorDir . '/hexogen/kdtree/src/Item.php',
     'Hexogen\\KDTree\\ItemFactory' => $vendorDir . '/hexogen/kdtree/src/ItemFactory.php',
     'Hexogen\\KDTree\\ItemList' => $vendorDir . '/hexogen/kdtree/src/ItemList.php',

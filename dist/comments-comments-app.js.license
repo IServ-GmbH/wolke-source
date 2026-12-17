@@ -200,7 +200,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 1.1.4
 	- license: MIT
 - dompurify
-	- version: 3.4.17
+	- version: 3.4.18
 	- license: (MPL-2.0 OR Apache-2.0)
 - dunder-proto
 	- version: 1.0.1
@@ -428,7 +428,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 6.0.1
 	- license: BSD-2-Clause
 - webpack
-	- version: 5.112.2
+	- version: 5.113.0
 	- license: MIT
 - which-typed-array
 	- version: 1.1.19

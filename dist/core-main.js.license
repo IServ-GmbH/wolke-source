@@ -304,7 +304,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 5.0.3
 	- license: MIT
 - dompurify
-	- version: 3.4.17
+	- version: 3.4.18
 	- license: (MPL-2.0 OR Apache-2.0)
 - dunder-proto
 	- version: 1.0.1
@@ -406,7 +406,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 1.13.3
 	- license: MIT
 - jquery
-	- version: 3.7.1
+	- version: 3.8.0
 	- license: MIT
 - math-intrinsics
 	- version: 1.1.0
@@ -571,7 +571,7 @@ This file is generated from multiple sources. Included packages:
 	- version: 2.7.16
 	- license: MIT
 - webpack
-	- version: 5.112.2
+	- version: 5.113.0
 	- license: MIT
 - which-typed-array
 	- version: 1.1.19

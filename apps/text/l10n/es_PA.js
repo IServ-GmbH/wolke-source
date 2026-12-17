@@ -15,6 +15,7 @@ OC.L10N.register(
     "Save" : "Guardar",
     "Cancel" : "Cancel",
     "Previous" : "Anterior",
+    "Preview" : "Previsualizar",
     "you" : "tú",
     "Offline" : "Sin conexión",
     "Saved" : "Guardado",

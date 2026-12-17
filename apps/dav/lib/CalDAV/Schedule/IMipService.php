@@ -12,6 +12,7 @@ use OC\URLGenerator;
 use OCA\DAV\CalDAV\EventReader;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Config\IUserConfig;
+use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IAppConfig;
 use OCP\IDBConnection;
 use OCP\IL10N;
@@ -38,6 +39,32 @@ class IMipService {
 		'meeting_description' => 'DESCRIPTION',
 		'meeting_url' => 'URL',
 		'meeting_location' => 'LOCATION'
+	];
+
+	/**
+	 * Properties compared to build an instance's changed-property delta:
+	 * everything the invitation email can show a diff for
+	 * (SUMMARY/DESCRIPTION/LOCATION/URL via STRING_DIFF, DTSTART/DTEND/DURATION
+	 * for the "when" string), plus SEQUENCE/LAST-MODIFIED and the rest of
+	 * iTip's own significantChangeProperties (RRULE/RDATE/EXDATE/STATUS;
+	 * DUE is VTODO-only and not relevant to VEVENT invites).
+	 *
+	 * @var string[]
+	 */
+	private const INSTANCE_DIFF_PROPERTIES = [
+		'SUMMARY',
+		'DESCRIPTION',
+		'LOCATION',
+		'URL',
+		'DTSTART',
+		'DTEND',
+		'DURATION',
+		'STATUS',
+		'RRULE',
+		'RDATE',
+		'EXDATE',
+		'SEQUENCE',
+		'LAST-MODIFIED',
 	];
 
 	public function __construct(
@@ -95,7 +122,7 @@ class IMipService {
 		$newValue = $vEvent->$property->getValue();
 		$newString = $newValue === null ? null : htmlspecialchars($newValue);
 
-		$propertyChanged = isset($oldVEvent->$property) && $oldVEvent->$property->getValue() !== $newString;
+		$propertyChanged = isset($oldVEvent->$property) && $oldVEvent->$property->getValue() !== $newValue;
 		if ($propertyChanged) {
 			$oldValue = $oldVEvent->$property->getValue();
 			$oldString = htmlspecialchars($oldValue);
@@ -124,7 +151,7 @@ class IMipService {
 			return $this->getStrikethroughString($oldString, $newString);
 		}
 
-		return $this->getStrikethroughString($newString);
+		return $newString;
 	}
 
 	/**
@@ -147,6 +174,38 @@ class IMipService {
 		}
 
 		return sprintf('<a href="%1$s">%1$s</a>', htmlspecialchars($url));
+	}
+
+	public function instanceKey(VEvent $event): string {
+		return self::readPropertyWithDefault($event, 'UID', '') . '#' . self::readPropertyWithDefault($event, 'RECURRENCE-ID', '');
+	}
+
+	/**
+	 * Every VEVENT component directly in $calendar, in document order.
+	 *
+	 * @return list<VEvent>
+	 */
+	public function eventInstances(VCalendar $calendar): array {
+		return array_values(array_filter(
+			$calendar->getComponents(),
+			static fn ($component) => $component instanceof VEvent,
+		));
+	}
+
+	/**
+	 * Names of the RFC5545 properties that differ between $newEvent and
+	 * $oldEvent.
+	 *
+	 * @return string[]
+	 */
+	public function diffInstance(VEvent $newEvent, VEvent $oldEvent): array {
+		$changed = [];
+		foreach (self::INSTANCE_DIFF_PROPERTIES as $property) {
+			if (self::readPropertyWithDefault($newEvent, $property, '') !== self::readPropertyWithDefault($oldEvent, $property, '')) {
+				$changed[] = $property;
+			}
+		}
+		return $changed;
 	}
 
 	/**
@@ -1187,6 +1246,35 @@ class IMipService {
 			->executeStatement();
 
 		return $token;
+	}
+
+	/**
+	 * Delete the invitation tokens a CANCEL message revokes: all tokens of the
+	 * recipient for the event if the series is cancelled, otherwise only those
+	 * for the cancelled occurrences
+	 */
+	public function deleteInvitationTokens(Message $iTipMessage): void {
+		$recurrenceIds = [];
+		foreach ($this->eventInstances($iTipMessage->message) as $vEvent) {
+			if (!isset($vEvent->{'RECURRENCE-ID'})) {
+				$recurrenceIds = null;
+				break;
+			}
+			$recurrenceIds[] = $vEvent->{'RECURRENCE-ID'}->serialize();
+		}
+		if ($recurrenceIds === []) {
+			return;
+		}
+
+		$query = $this->db->getQueryBuilder();
+		$query->delete('calendar_invitations')
+			->where($query->expr()->eq('uid', $query->createNamedParameter($iTipMessage->uid)))
+			->andWhere($query->expr()->eq('attendee', $query->createNamedParameter($iTipMessage->recipient)))
+			->andWhere($query->expr()->eq('organizer', $query->createNamedParameter($iTipMessage->sender)));
+		if ($recurrenceIds !== null) {
+			$query->andWhere($query->expr()->in('recurrenceid', $query->createNamedParameter($recurrenceIds, IQueryBuilder::PARAM_STR_ARRAY)));
+		}
+		$query->executeStatement();
 	}
 
 	/**
